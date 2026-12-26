@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaamTee: T-shirts with your name</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1337323568539958');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<style>
+  :root{color-scheme:light dark;--bg:#eef1ff;--ink:#17205a;--card:#fff;--shirt:#2f47d6;--btn:#ffcf33}
+  @media (prefers-color-scheme:dark){:root{--bg:#10153a;--ink:#eef1ff;--card:#1c2456}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+  main{max-width:640px;margin:auto;padding:32px 20px;text-align:center}
+  h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}
+  svg{width:80%;max-width:320px}
+  input{font:inherit;padding:12px;width:100%;max-width:300px;box-sizing:border-box;border:2px solid var(--shirt);border-radius:8px}
+  ul{list-style:none;padding:16px;background:var(--card);border-radius:12px}
+  button{font:inherit;font-weight:700;padding:14px 28px;background:var(--btn);color:#17205a;border:0;border-radius:8px;cursor:pointer}
+  small{display:block;margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Wear your name</h1>
+  <p>Custom name T-shirts for college students.</p>
+
+  <svg viewBox="0 0 200 180" role="img" aria-label="T-shirt with a name">
+    <path fill="#2f47d6" d="M65 10 10 40l18 42 24-10v98h96V72l24 10 18-42-55-30q-35 30-70 0z"/>
+    <text id="print" x="100" y="100" fill="#fff" font-size="24" font-weight="700" text-anchor="middle">Aman</text>
+  </svg>
+
+  <p><label for="name">Type your name to preview it</label><br>
+  <input id="name" maxlength="8" placeholder="Your name"></p>
+
+  <h2>₹299</h2>
+  <ul>
+    <li>Your name printed on the front</li>
+    <li>Sizes S to XL</li>
+    <li>Made for college fests and friend groups</li>
+  </ul>
+
+  <button id="join">Join the waitlist</button>
+  <p id="msg" role="status"></p>
+
+  <small>This is a student practice project. No orders or payments are taken.</small>
+</main>
+<script>
+  const input = document.getElementById('name');
+  input.addEventListener('input', () => {
+    document.getElementById('print').textContent = input.value || 'Aman';
+  });
+  document.getElementById('join').addEventListener('click', () => {
+    if (window.fbq) fbq('track', 'Lead');   // records a Lead once the Pixel is added
+    document.getElementById('msg').textContent = 'Thanks for your interest! This is a demo, so nothing was saved.';
+  });
+</script>
+</body>
+</html>
